@@ -1,0 +1,172 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║          🏠 PROJET D'ENTRAÎNEMENT IA - PRÉDICTION DES PRIX 🏠             ║
+║                                                                            ║
+║                    Bienvenue dans votre projet complet                    ║
+║                   de Machine Learning avec scikit-learn !                 ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+📋 ÉTAPES POUR COMMENCER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ ÉTAPE 1 : VÉRIFIER L'INSTALLATION
+   
+   Ouvrez un terminal et tapez :
+   
+   > python verifier_installation.py
+   
+   Ce script vérifie que tout est prêt à fonctionner.
+
+
+✅ ÉTAPE 2 : ACTIVER L'ENVIRONNEMENT VIRTUEL
+
+   Windows :
+   > sklearn-env\Scripts\activate
+   
+   macOS/Linux :
+   > source sklearn-env/bin/activate
+   
+   Vous verrez (sklearn-env) apparaître dans votre terminal.
+
+
+✅ ÉTAPE 3 : CHOISIR VOTRE PARCOURS
+
+   ┌─────────────────────────────────────────────────────────────┐
+   │  OPTION A - DÉBUTANT (Recommandé)                           │
+   ├─────────────────────────────────────────────────────────────┤
+   │  1. Lire GUIDE_DEMARRAGE.md                                 │
+   │  2. Exécuter : python 1_exploration_donnees.py              │
+   │  3. Observer les graphiques générés                         │
+   │  4. Lire NOTES_PEDAGOGIQUES.md (sections 1-3)              │
+   └─────────────────────────────────────────────────────────────┘
+
+   ┌─────────────────────────────────────────────────────────────┐
+   │  OPTION B - TOUT EXÉCUTER (Si vous êtes pressé)            │
+   ├─────────────────────────────────────────────────────────────┤
+   │  1. Exécuter : python run_all.py                            │
+   │  2. Choisir l'option 1 dans le menu                        │
+   │  3. Attendre 10-30 minutes (selon votre machine)           │
+   │  4. Analyser rapport_ia.html                               │
+   └─────────────────────────────────────────────────────────────┘
+
+   ┌─────────────────────────────────────────────────────────────┐
+   │  OPTION C - ÉTAPE PAR ÉTAPE (Pour bien comprendre)         │
+   ├─────────────────────────────────────────────────────────────┤
+   │  1. python 1_exploration_donnees.py                         │
+   │  2. python 2_preparation_donnees.py                         │
+   │  3. python 3_entrainement_modeles.py                        │
+   │  4. python 4_optimisation_modele.py (long!)                │
+   │  5. python 5_prediction_interactive.py                      │
+   └─────────────────────────────────────────────────────────────┘
+
+
+📚 DOCUMENTATION DISPONIBLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📖 SOMMAIRE.md                → Vue d'ensemble du projet
+📘 README.md                  → Documentation technique complète
+🚀 GUIDE_DEMARRAGE.md         → Guide de démarrage rapide
+🎓 NOTES_PEDAGOGIQUES.md      → Concepts théoriques expliqués
+⚙️  config.py                  → Configuration personnalisable
+
+
+🎯 OBJECTIFS D'APPRENTISSAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+À la fin de ce projet, vous saurez :
+
+✓ Explorer et visualiser des données
+✓ Préparer des données pour le Machine Learning
+✓ Entraîner et comparer plusieurs modèles
+✓ Optimiser les hyperparamètres avec GridSearch
+✓ Évaluer les performances avec des métriques appropriées
+✓ Interpréter les résultats et l'importance des features
+✓ Faire des prédictions sur de nouvelles données
+
+
+⏱️ TEMPS ESTIMÉ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🌟 Niveau Débutant         : 2-3 heures
+🚀 Niveau Intermédiaire    : 4-6 heures
+🏆 Niveau Avancé           : 8-12 heures (avec expérimentations)
+
+
+💡 CONSEILS IMPORTANTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️  Toujours activer l'environnement virtuel avant de commencer
+⚠️  L'étape 4 (optimisation) prend 10-30 minutes - c'est normal !
+⚠️  Lisez les messages de sortie des scripts - ils sont instructifs
+⚠️  Consultez la documentation si vous rencontrez des problèmes
+⚠️  Expérimentez et modifiez le code pour mieux comprendre
+
+
+📊 STRUCTURE DU PROJET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📂 entrainement-ia-scikit-learn/
+│
+├── 📊 DONNÉES
+│   └── 1553768847-housing.csv          (20,640 propriétés)
+│
+├── 🐍 SCRIPTS PRINCIPAUX
+│   ├── 1_exploration_donnees.py        (Exploration)
+│   ├── 2_preparation_donnees.py        (Préparation)
+│   ├── 3_entrainement_modeles.py       (Entraînement)
+│   ├── 4_optimisation_modele.py        (Optimisation)
+│   └── 5_prediction_interactive.py     (Prédiction)
+│
+├── 🛠️ UTILITAIRES
+│   ├── run_all.py                      (Menu principal)
+│   ├── verifier_installation.py        (Vérification)
+│   ├── 6_generer_rapport.py            (Rapport HTML)
+│   └── config.py                       (Configuration)
+│
+├── 📚 DOCUMENTATION
+│   ├── COMMENCER_ICI.txt               (Ce fichier!)
+│   ├── SOMMAIRE.md                     (Vue d'ensemble)
+│   ├── README.md                       (Doc complète)
+│   ├── GUIDE_DEMARRAGE.md              (Guide rapide)
+│   └── NOTES_PEDAGOGIQUES.md           (Théorie)
+│
+└── 📦 CONFIGURATION
+    ├── requirements.txt                (Dépendances)
+    └── .gitignore                      (Git)
+
+
+🎓 RESSOURCES SUPPLÉMENTAIRES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🌐 Documentation scikit-learn : https://scikit-learn.org/
+🌐 Pandas Documentation       : https://pandas.pydata.org/
+🌐 Kaggle Learn              : https://www.kaggle.com/learn
+🌐 GitHub - Awesome ML       : https://github.com/josephmisiti/awesome-machine-learning
+
+
+🤝 BESOIN D'AIDE ?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Consultez README.md pour la documentation complète
+2. Lisez GUIDE_DEMARRAGE.md pour les problèmes courants
+3. Exécutez verifier_installation.py pour diagnostiquer
+4. Vérifiez que l'environnement virtuel est activé
+5. Assurez-vous d'avoir Python 3.8+ installé
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                    🚀 PRÊT À COMMENCER ? 🚀                                ║
+║                                                                            ║
+║              Tapez : python verifier_installation.py                      ║
+║                                                                            ║
+║                      BON APPRENTISSAGE ! 🎓                                ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+Dernière mise à jour : 2026-06-04
+Version du projet : 1.0
+Créé à des fins éducatives

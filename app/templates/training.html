@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Entraînement - Random Forest{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">
+        <i class="fas fa-brain"></i> Entraînement du Modèle Random Forest
+    </h1>
+    
+    <div class="training-layout">
+        <!-- Configuration du modèle -->
+        <div class="training-panel">
+            <div class="panel-header">
+                <h2><i class="fas fa-sliders-h"></i> Configuration du Modèle</h2>
+                <button onclick="showExplanation()" class="btn btn-info btn-sm">
+                    <i class="fas fa-question-circle"></i> Comment ça marche ?
+                </button>
+            </div>
+            
+            <div class="form-group">
+                <label for="n_estimators">
+                    <i class="fas fa-tree"></i> Nombre d'arbres (n_estimators)
+                    <span class="tooltip" data-tooltip="Nombre d'arbres dans la forêt. Plus = mieux mais plus lent">ℹ️</span>
+                </label>
+                <input type="range" id="n_estimators" min="10" max="300" value="100" step="10">
+                <span id="n_estimators_value" class="range-value">100</span>
+            </div>
+            
+            <div class="form-group">
+                <label for="max_depth">
+                    <i class="fas fa-code-branch"></i> Profondeur maximale (max_depth)
+                    <span class="tooltip" data-tooltip="Profondeur maximale de chaque arbre. Limite l'overfitting">ℹ️</span>
+                </label>
+                <input type="range" id="max_depth" min="5" max="50" value="10" step="5">
+                <span id="max_depth_value" class="range-value">10</span>
+            </div>
+            
+            <div class="form-group">
+                <label for="min_samples_split">
+                    <i class="fas fa-cut"></i> Min samples split
+                    <span class="tooltip" data-tooltip="Nombre minimum d'échantillons pour créer un split">ℹ️</span>
+                </label>
+                <input type="range" id="min_samples_split" min="2" max="20" value="2" step="1">
+                <span id="min_samples_split_value" class="range-value">2</span>
+            </div>
+            
+            <div class="form-group">
+                <label for="min_samples_leaf">
+                    <i class="fas fa-leaf"></i> Min samples leaf
+                    <span class="tooltip" data-tooltip="Nombre minimum d'échantillons dans une feuille">ℹ️</span>
+                </label>
+                <input type="range" id="min_samples_leaf" min="1" max="10" value="1" step="1">
+                <span id="min_samples_leaf_value" class="range-value">1</span>
+            </div>
+            
+            <div class="form-group">
+                <label for="max_features">
+                    <i class="fas fa-random"></i> Max features
+                    <span class="tooltip" data-tooltip="Nombre de features à considérer pour chaque split">ℹ️</span>
+                </label>
+                <select id="max_features" class="form-select">
+                    <option value="sqrt">sqrt (racine carrée)</option>
+                    <option value="log2">log2 (logarithme base 2)</option>
+                </select>
+            </div>
+            
+            <div class="button-group">
+                <button onclick="createAndTrainModel()" class="btn btn-primary btn-large" id="trainBtn">
+                    <i class="fas fa-play"></i> Créer et Entraîner
+                </button>
+                
+                <button onclick="crossValidate()" class="btn btn-secondary" id="cvBtn" disabled>
+                    <i class="fas fa-check-double"></i> Validation Croisée
+                </button>
+            </div>
+        </div>
+        
+        <!-- Résultats en temps réel -->
+        <div class="results-panel">
+            <div class="panel-header">
+                <h2><i class="fas fa-chart-bar"></i> Résultats de l'Entraînement</h2>
+            </div>
+            
+            <div id="trainingResults" class="results-container">
+                <div class="empty-state">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Configurez les paramètres et cliquez sur "Créer et Entraîner"</p>
+                </div>
+            </div>
+            
+            <div id="metricsDisplay" class="metrics-grid" style="display: none;">
+                <div class="metric-card metric-train">
+                    <div class="metric-icon"><i class="fas fa-dumbbell"></i></div>
+                    <div class="metric-label">RMSE Train</div>
+                    <div class="metric-value" id="trainRMSE">-</div>
+                </div>
+                
+                <div class="metric-card metric-test">
+                    <div class="metric-icon"><i class="fas fa-vial"></i></div>
+                    <div class="metric-label">RMSE Test</div>
+                    <div class="metric-value" id="testRMSE">-</div>
+                </div>
+                
+                <div class="metric-card metric-r2">
+                    <div class="metric-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="metric-label">R² Score</div>
+                    <div class="metric-value" id="r2Score">-</div>
+                </div>
+                
+                <div class="metric-card metric-time">
+                    <div class="metric-icon"><i class="fas fa-clock"></i></div>
+                    <div class="metric-label">Temps</div>
+                    <div class="metric-value" id="trainTime">-</div>
+                </div>
+            </div>
+            
+            <div id="overfittingIndicator" style="display: none;" class="overfitting-box">
+                <h3><i class="fas fa-exclamation-triangle"></i> Analyse Overfitting</h3>
+                <div id="overfittingContent"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Section Importance des Features -->
+    <div class="feature-importance-section" id="featureImportanceSection" style="display: none;">
+        <h2><i class="fas fa-star"></i> Importance des Features</h2>
+        <p class="section-description">
+            Ces graphiques montrent quelles variables ont le plus d'influence sur les prédictions du modèle.
+        </p>
+        <canvas id="importanceChart"></canvas>
+    </div>
+    
+    <!-- Historique des entraînements -->
+    <div class="history-section" id="historySection" style="display: none;">
+        <h2><i class="fas fa-history"></i> Historique des Entraînements</h2>
+        <div id="historyTable"></div>
+    </div>
+</div>
+
+<!-- Modal d'explication -->
+<div id="explanationModal" class="modal">
+    <div class="modal-content modal-large">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <h2><i class="fas fa-graduation-cap"></i> Comment fonctionne Random Forest ?</h2>
+        <div id="rfExplanation"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/training.js') }}"></script>
+{% endblock %}
